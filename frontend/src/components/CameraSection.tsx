@@ -1,7 +1,7 @@
 'use client';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion';
 import Image from 'next/image';
-import { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useStore } from '@/context/StoreContext';
 
 interface FashionProduct {
@@ -13,13 +13,13 @@ interface FashionProduct {
   link: string;
 }
 
-const fashionProducts: FashionProduct[] = [
-  { id: 'fp-1', title: 'Elevated stilettos', category: 'Footwear', price: '€890', image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&q=80&w=800', link: '#' },
-  { id: 'fp-2', title: 'Understated jewelry', category: 'Accessories', price: '€280', image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&q=80&w=800', link: '#' },
-  { id: 'fp-4', title: 'Classic outerwear', category: 'Apparel', price: '€1,200', image: 'https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&q=80&w=800', link: '#' },
-  { id: 'fp-5', title: 'Statement belts', category: 'Leather', price: '€350', image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&q=80&w=800', link: '#' },
-  { id: 'fp-6', title: 'Silk scarves', category: 'Silk', price: '€190', image: 'https://images.unsplash.com/photo-1520006403909-838d6b92c22e?auto=format&q=80&w=800', link: '#' },
-  { id: 'fp-8', title: 'Structured blazers', category: 'Tailoring', price: '€960', image: 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&q=80&w=800', link: '#' },
+const cameraProducts: FashionProduct[] = [
+  { id: 'fp-1', title: 'Leica 35mm f/1.4', category: 'Lenses', price: '€5,400', image: '/Cameras/camera-1.png', link: '#' },
+  { id: 'fp-2', title: 'Zeiss 50mm f/1.4', category: 'Optics', price: '€3,980', image: '/Cameras/camera-2.png', link: '#' },
+  { id: 'fp-4', title: 'Hasselblad 80mm', category: 'Medium Format', price: '€4,200', image: '/Cameras/camera-3.png', link: '#' },
+  { id: 'fp-5', title: 'Fujifilm 56mm f/1.2', category: 'Prime', price: '€1,050', image: '/Cameras/camera-4.png', link: '#' },
+  { id: 'fp-6', title: 'Sony 24-70mm GM II', category: 'Zoom', price: '€2,390', image: '/Cameras/camera-5.png', link: '#' },
+  { id: 'fp-8', title: 'Canon 85mm f/1.2 L', category: 'Portrait', price: '€2,960', image: '/Cameras/camera-6.png', link: '#' },
 ];
 
 function SplitText({ text, className }: { text: string; className?: string }) {
@@ -177,7 +177,7 @@ function SpotlightCard({ product, delay, priority = false }: { product: FashionP
           <h3 className="text-xl font-medium mb-1 tracking-tight">{product.title}</h3>
           <p className="text-xs font-mono text-zinc-400 mb-4">{product.price}</p>
           <button 
-            onClick={(e) => { e.stopPropagation(); setIsQuickViewOpen(true); }}
+            onClick={(e: React.MouseEvent) => { e.stopPropagation(); setIsQuickViewOpen(true); }}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-widest border-b border-zinc-900 pb-1 hover:text-zinc-500 hover:border-zinc-500 transition-all group-hover:gap-6"
           >
             Explore Detail
@@ -219,7 +219,7 @@ function SpotlightCard({ product, delay, priority = false }: { product: FashionP
                     <span className="text-[10px] uppercase text-zinc-400 tracking-[0.4em] mb-4 font-bold">{product.category}</span>
                     <h2 className="text-5xl lg:text-7xl font-serif text-black mb-10 tracking-tighter leading-none">{product.title}</h2>
                     <p className="text-zinc-500 text-lg lg:text-xl leading-relaxed max-w-md mb-12">
-                       A profound exploration of texture and form. This piece from the {product.category} collection represents the brand's dedication to architectural silhouettes and sustainable material sourcing.
+                       A profound exploration of texture and form. This piece from the {product.category} collection represents the brand's dedication to optical excellence and precision engineering.
                     </p>
                     
                     <div className="space-y-8">
@@ -249,7 +249,7 @@ function SpotlightCard({ product, delay, priority = false }: { product: FashionP
   );
 }
 
-export default function FashionSection() {
+export default function CameraSection() {
   const containerRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start end", "end start"] });
@@ -276,14 +276,14 @@ export default function FashionSection() {
       <div className="flex flex-col lg:flex-row gap-16 items-start relative pb-12">
         <div className="w-full lg:w-1/4 pt-12 sticky top-40">
           <h2 className="text-7xl font-serif mb-8 leading-[0.9] tracking-tighter">
-            <SplitText text="Parisian" /><br />
+            <SplitText text="Optical" /><br />
             <span className="italic relative inline-block">
-                <SplitText text="details" />
+                <SplitText text="Precision" />
                 <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} transition={{ delay: 0.8, duration: 1 }} className="absolute -bottom-2 left-0 w-full h-1 bg-zinc-100 origin-left" />
             </span>
           </h2>
           <motion.p initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 }} className="text-zinc-400 text-xl mb-12 max-w-[280px] leading-[1.6]">
-            A curated study of <span className="text-zinc-900 font-medium">uncompromising</span> craftsmanship.
+            A curated study of <span className="text-zinc-900 font-medium">uncompromising</span> engineering.
           </motion.p>
           <div className="hidden lg:flex flex-col gap-4">
             <span className="text-[10px] uppercase tracking-[0.3em] text-zinc-300 font-bold">Catalogue Volume 01</span>
@@ -292,7 +292,7 @@ export default function FashionSection() {
         </div>
         <div className="w-full lg:w-3/4 relative group/carousel">
           <div ref={scrollRef} className="flex gap-16 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-8 pt-4" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-            {fashionProducts.map((product, i) => (
+            {cameraProducts.map((product, i) => (
               <SpotlightCard key={product.id} product={product} delay={i * 0.15} priority={i < 2} />
             ))}
           </div>
@@ -302,12 +302,12 @@ export default function FashionSection() {
       </div>
       <div className="relative w-full flex items-center justify-center group/feature mt-0 lg:mt-8">
         <motion.div className="relative w-[80%] lg:w-[55%] h-[500px] lg:h-[550px] grayscale contrast-[1.1] brightness-[0.85] overflow-hidden" initial={{ x: -30, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} transition={{ duration: 1.5 }}>
-          <motion.div className="w-full h-full transition-transform duration-[3s] group-hover/feature:scale-105"><Image src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=2000" alt="Trench Coat Feature" fill sizes="(max-width: 1024px) 80vw, 55vw" className="object-cover" /></motion.div>
+          <motion.div className="w-full h-full transition-transform duration-[3s] group-hover/feature:scale-105"><Image src="/featured-camera.png" alt="Leica M-mount Feature" fill sizes="(max-width: 1024px) 80vw, 55vw" className="object-cover" /></motion.div>
         </motion.div>
         <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }} className="relative z-10 bg-[#f8f6f3] w-[85%] lg:w-full max-w-[420px] p-12 lg:p-14 flex flex-col items-start text-left shadow-2xl -mt-20 lg:mt-0 lg:-ml-[15%]">
-          <div className="mb-8 flex items-center gap-4 text-zinc-400"><div className="w-8 h-[1px] bg-zinc-300" /><span className="text-[9px] uppercase tracking-[0.4em] font-medium">Collection 01</span></div>
-          <motion.h2 className="text-6xl lg:text-7xl font-light mb-8 leading-[1.1] tracking-tight text-zinc-900">Trench<br /><span className="font-serif italic font-normal">touch</span></motion.h2>
-          <motion.p className="text-zinc-600 text-base lg:text-lg mb-12 leading-relaxed max-w-xs">Your storm-ready staple, from classic to edgy. Engineering the iconic silhouette for a new era.</motion.p>
+          <div className="mb-8 flex items-center gap-4 text-zinc-400"><div className="w-8 h-[1px] bg-zinc-300" /><span className="text-[9px] uppercase tracking-[0.4em] font-medium">Optics 01</span></div>
+          <motion.h2 className="text-6xl lg:text-7xl font-light mb-8 leading-[1.1] tracking-tight text-zinc-900">Shutter<br /><span className="font-serif italic font-normal">precision</span></motion.h2>
+          <motion.p className="text-zinc-600 text-base lg:text-lg mb-12 leading-relaxed max-w-xs">Your light-capturing staple, from classic to modern. Engineering the iconic silhouette for a new era.</motion.p>
           <button 
             onClick={() => document.getElementById('full-collection')?.scrollIntoView({ behavior: 'smooth' })}
             className="text-zinc-900 text-xs uppercase tracking-[0.3em] font-bold border-b-[1px] border-zinc-900 pb-1 hover:text-zinc-500 hover:border-zinc-500 transition-all"

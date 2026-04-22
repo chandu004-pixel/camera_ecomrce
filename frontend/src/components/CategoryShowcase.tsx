@@ -6,43 +6,43 @@ import { useStore } from '@/context/StoreContext';
 
 const CATEGORIES = [
   {
-    title: 'Footwear',
+    title: 'Mirrorless',
     accent: '#c9a96e',
     products: [
-      { id: 'fw-1', name: 'Noir Stiletto', price: '€890', image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80' },
-      { id: 'fw-2', name: 'Canvas Runner', price: '€420', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80' },
-      { id: 'fw-3', name: 'Velvet Loafer', price: '€560', image: 'https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?auto=format&fit=crop&w=500&q=80' },
-      { id: 'fw-4', name: 'Arch Sandal', price: '€340', image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=500&q=80' },
+      { id: 'cm-1', name: 'Sony A7R V', price: '€4,500', image: '/Cameras/camera-7.png' },
+      { id: 'cm-2', name: 'Canon EOS R5', price: '€3,890', image: '/Cameras/camera-8.png' },
+      { id: 'cm-3', name: 'Nikon Z9', price: '€5,990', image: '/Cameras/camera-9.png' },
+      { id: 'cm-4', name: 'Fujifilm X-T5', price: '€1,690', image: '/Cameras/camera-10.png' },
     ],
   },
   {
-    title: 'Accessories',
+    title: 'Lenses',
     accent: '#a8b5a0',
     products: [
-      { id: 'ac-1', name: 'Onyx Ring', price: '€280', image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=500&q=80' },
-      { id: 'ac-2', name: 'Silk Scarf', price: '€190', image: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=500&q=80' },
-      { id: 'ac-3', name: 'Leather Belt', price: '€350', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80' },
-      { id: 'ac-4', name: 'Canvas Tote', price: '€470', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80' },
+      { id: 'ln-1', name: 'Sony 50mm f/1.2 GM', price: '€2,290', image: '/lenses/lens-1.png' },
+      { id: 'ln-2', name: 'Canon 85mm f/1.2 L', price: '€2,960', image: '/lenses/lens-2.png' },
+      { id: 'ln-3', name: 'Zeiss Otus 55mm', price: '€3,980', image: '/lenses/lens-3.png' },
+      { id: 'ln-4', name: 'Sigma 35mm f/1.2', price: '€1,490', image: '/lenses/lens-4.png' },
     ],
   },
   {
-    title: 'Outerwear',
+    title: 'Film',
     accent: '#8a7b6b',
     products: [
-      { id: 'ou-1', name: 'Wool Overcoat', price: '€1,400', image: 'https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=500&q=80' },
-      { id: 'ou-2', name: 'Puffer Vest', price: '€780', image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80' },
-      { id: 'ou-3', name: 'Trench Coat', price: '€1,200', image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=500&q=80' },
-      { id: 'ou-4', name: 'Leather Jacket', price: '€960', image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=500&q=80' },
+      { id: 'fm-1', name: 'Leica M6', price: '€3,200', image: '/Cameras/camera-1.png' },
+      { id: 'fm-2', name: 'Hasselblad 500C', price: '€2,800', image: '/Cameras/camera-2.png' },
+      { id: 'fm-3', name: 'Contax G2', price: '€1,950', image: '/Cameras/camera-3.png' },
+      { id: 'fm-4', name: 'Nikon FM2', price: '€650', image: '/Cameras/camera-4.png' },
     ],
   },
   {
-    title: 'Essentials',
+    title: 'Digital Compacts',
     accent: '#b8a9c9',
     products: [
-      { id: 'es-1', name: 'Cashmere Knit', price: '€520', image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=500&q=80' },
-      { id: 'es-2', name: 'Linen Shirt', price: '€290', image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80' },
-      { id: 'es-3', name: 'Tailored Trouser', price: '€410', image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=500&q=80' },
-      { id: 'es-4', name: 'Silk Camisole', price: '€380', image: 'https://images.unsplash.com/photo-1518622358385-8ea7d0794bf6?auto=format&fit=crop&w=500&q=80' },
+      { id: 'dc-1', name: 'Fujifilm X100V', price: '€1,590', image: '/Cameras/camera-5.png' },
+      { id: 'dc-2', name: 'Ricoh GR IIIx', price: '€1,050', image: '/Cameras/camera-6.png' },
+      { id: 'dc-3', name: 'Leica Q3', price: '€5,950', image: '/Cameras/camera-7.png' },
+      { id: 'dc-4', name: 'Sony RX1R II', price: '€3,300', image: '/Cameras/camera-8.png' },
     ],
   },
 ];
@@ -137,7 +137,7 @@ export default function CategoryShowcase() {
                       <span className="text-[10px] uppercase text-zinc-400 tracking-[0.4em] mb-4 font-bold">{selectedProduct.category}</span>
                       <h2 className="text-5xl lg:text-7xl font-serif text-black mb-10 tracking-tighter leading-none">{selectedProduct.name}</h2>
                       <p className="text-zinc-500 text-lg lg:text-xl leading-relaxed max-w-md mb-12">
-                         An archival classic redefined for the modern connoisseur. This piece from the {selectedProduct.category} line emphasizes sculptural integrity and lasting craftsmanship.
+                         An archival classic redefined for the modern connoisseur. This piece from the {selectedProduct.category} line emphasizes optical integrity and lasting craftsmanship.
                       </p>
                       
                       <div className="space-y-8">

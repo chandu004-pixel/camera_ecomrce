@@ -5,32 +5,32 @@ import { useRef } from 'react';
 
 const REVIEWS = [
   { 
-    text: "Aura redefined my relationship with materials. The Trench Coat isn't just worn; it's experienced.", 
+    text: "Aura redefined my relationship with light. The M11 isn't just a camera; it's a sensory experience.", 
     author: "Elena M.", 
     role: "Creative Director" 
   },
   { 
-    text: "Uncompromising craftsmanship. The Noir Stiletto is architecturally flawless and startlingly comfortable.", 
+    text: "Uncompromising optical performance. The 50mm f/1.2 is architecturally flawless and startlingly sharp.", 
     author: "Sarah K.", 
     role: "Architect" 
   },
   { 
-    text: "Minimalism without the coldness. The tactile focus is a testament to true, quiet luxury.", 
+    text: "Minimalism without the coldness. The tactile focus on the X100V is a testament to true, quiet luxury.", 
     author: "David R.", 
     role: "Editor at Large" 
   },
   {
-    text: "A masterclass in restraint. Every seam and silhouette feels deliberate, purposeful, and timeless.",
+    text: "A masterclass in restraint. Every dial and silhouette feels deliberate, purposeful, and timeless.",
     author: "James T.",
-    role: "Stylist"
+    role: "Visual Artist"
   },
   {
-    text: "It's rare to find pieces that feel both fundamentally classic and entirely avant-garde. Brilliant.",
+    text: "It's rare to find gear that feels both fundamentally classic and entirely avant-garde. Brilliant.",
     author: "Chloe S.",
-    role: "Fashion Consultant"
+    role: "Product Designer"
   },
   {
-    text: "The fabrics speak for themselves. The weight, the drape, the texture—it's sensory perfection.",
+    text: "The glass speaks for itself. The micro-contrast, the rendering, the texture—it's optical perfection.",
     author: "Marcus W.",
     role: "Photographer"
   }
@@ -39,15 +39,15 @@ const REVIEWS = [
 const FOOTER_LINKS = [
   {
     title: "Archive",
-    links: ["Footwear", "Accessories", "Outerwear", "Essentials", "View All"]
+    links: ["Mirrorless", "Lenses", "Film", "Digital Compacts", "View All"]
   },
   {
     title: "Maison",
-    links: ["Philosophy", "Craftsmanship", "Sustainability", "Careers", "Press"]
+    links: ["Philosophy", "Engineering", "Sustainability", "Careers", "Press"]
   },
   {
     title: "Client Services",
-    links: ["Contact", "Shipping & Returns", "Care Guide", "FAQ", "Track Order"]
+    links: ["Contact", "Shipping & Returns", "Optics Care", "FAQ", "Track Order"]
   },
 ];
 

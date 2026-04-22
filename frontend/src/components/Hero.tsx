@@ -51,7 +51,7 @@ export default function Hero() {
             </div>
 
             <p className="hero-sub relative mt-2 text-gray-400 font-medium uppercase tracking-[0.2em] opacity-0 translate-y-4">
-                Precision Crafted Commerce
+                Precision Crafted Optics
             </p>
 
             <style>{`

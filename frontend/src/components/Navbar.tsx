@@ -8,13 +8,13 @@ import Image from 'next/image';
 import { useStore } from '@/context/StoreContext';
 
 const NAV_LINKS = [
-  { name: 'Collections', href: '#full-collection' },
-  { name: 'Maison', href: '#' },
+  { name: 'Cameras', href: '#full-collection' },
+  { name: 'Lenses', href: '#' },
   { name: 'Archive', href: '#' },
   { name: 'Editorial', href: '#' },
 ];
 
-const SEARCH_CATEGORIES = ['All', 'Footwear', 'Accessories', 'Outerwear', 'Essentials'];
+const SEARCH_CATEGORIES = ['All', 'Mirrorless', 'Lenses', 'Film', 'Digital Compacts'];
 const SORT_OPTIONS = ['Newest', 'Price: low to high', 'Price: high to low', 'Popularity'];
 
 export default function Navbar() {

@@ -5,16 +5,16 @@ import Image from 'next/image';
 import { useStore } from '@/context/StoreContext';
 
 const PRODUCT_IMAGES = [
-  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1518599904199-0ca897819ddb?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1520006403909-838d6b92c22e?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=300&q=80',
-  'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=300&q=80',
+  '/Cameras/camera-1.png',
+  '/Cameras/camera-2.png',
+  '/Cameras/camera-3.png',
+  '/Cameras/camera-4.png',
+  '/Cameras/camera-5.png',
+  '/lenses/lens-1.png',
+  '/lenses/lens-2.png',
+  '/lenses/lens-3.png',
+  '/lenses/lens-4.png',
+  '/lenses/lens-5.png',
 ];
 
 function buildCubies() {

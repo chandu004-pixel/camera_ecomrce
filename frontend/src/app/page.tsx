@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import Showcase from "@/components/Showcase";
-import FashionSection from "@/components/FashionSection";
+import CameraSection from "@/components/CameraSection";
 import StepIntoLight from "@/components/StepIntoLight";
 import MosaicCategoryTransition from "@/components/MosaicCategoryTransition";
 import Footer from "@/components/Footer";
@@ -37,16 +37,16 @@ export default async function Home() {
         direction="right" 
         duration={12} 
         products={[
-          { id: 1, title: 'Aura 01' },
-          { id: 2, title: 'Aura 02' },
-          { id: 3, title: 'Aura 03' },
-          { id: 4, title: 'Lumina 01' },
-          { id: 5, title: 'Lumina 02' },
-          { id: 6, title: 'Lumina 03' },
-          { id: 7, title: 'Spectra 01' },
-          { id: 8, title: 'Spectra 02' },
-          { id: 9, title: 'Nova 01' },
-          { id: 10, title: 'Nova 02' },
+          { id: 1, title: 'Leica M11', image: '/Cameras/camera-1.png' },
+          { id: 2, title: 'Sony A7R V', image: '/Cameras/camera-2.png' },
+          { id: 3, title: 'Fujifilm X100V', image: '/Cameras/camera-3.png' },
+          { id: 4, title: 'Canon EOS R5', image: '/Cameras/camera-4.png' },
+          { id: 5, title: 'Nikon Z9', image: '/Cameras/camera-5.png' },
+          { id: 6, title: 'Hasselblad X2D', image: '/Cameras/camera-6.png' },
+          { id: 7, title: 'Ricoh GR III', image: '/Cameras/camera-7.png' },
+          { id: 8, title: 'Panasonic S1H', image: '/Cameras/camera-8.png' },
+          { id: 9, title: 'Sigma fp L', image: '/Cameras/camera-9.png' },
+          { id: 10, title: 'Olympus OM-1', image: '/Cameras/camera-10.png' },
         ]}
       />
 
@@ -57,24 +57,24 @@ export default async function Home() {
         direction="left" 
         duration={16} 
         products={[
-          { id: 11, title: 'Zenith 01' },
-          { id: 12, title: 'Zenith 02' },
-          { id: 13, title: 'Zenith 03' },
-          { id: 14, title: 'Pulse 01' },
-          { id: 15, title: 'Pulse 02' },
-          { id: 16, title: 'Pulse 03' },
-          { id: 17, title: 'Echo 01' },
-          { id: 18, title: 'Echo 02' },
-          { id: 19, title: 'Vortex 01' },
-          { id: 20, title: 'Vortex 02' },
+          { id: 11, title: 'Leica Q3', image: '/lenses/lens-1.png' },
+          { id: 12, title: 'Sony A1', image: '/lenses/lens-2.png' },
+          { id: 13, title: 'Fujifilm GFX 100 II', image: '/lenses/lens-3.png' },
+          { id: 14, title: 'Canon EOS R3', image: '/lenses/lens-4.png' },
+          { id: 15, title: 'Nikon Z8', image: '/lenses/lens-5.png' },
+          { id: 16, title: 'Phase One XF', image: '/lenses/lens-6.png' },
+          { id: 17, title: 'Mamiya 7', image: '/lenses/lens-7.png' },
+          { id: 18, title: 'Contax T2', image: '/lenses/lens-8.png' },
+          { id: 19, title: 'Leica SL3', image: '/lenses/lens-9.png' },
+          { id: 20, title: 'Sony A7 IV', image: '/lenses/lens-10.png' },
         ]}
       />
 
       {/* Step Into Light — cinematic bridge text in the dark gap */}
       <StepIntoLight />
 
-      {/* Fashion Section */}
-      <FashionSection />
+      {/* Camera Section */}
+      <CameraSection />
 
       {/* Horizontal Transition: Tactile Cube -> Full Collection Grid */}
       <MosaicCategoryTransition />

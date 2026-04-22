@@ -22,7 +22,7 @@ export default function ProductBook({ product, index }: { product: any, index: n
   const cardRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(cardRef, { margin: '600px 0px 600px 0px', once: false });
 
-  const productImage = `https://picsum.photos/seed/${product.id}/600/900`;
+  const productImage = product.image || '/placeholder.png';
   const productPrice = "€499.00";
 
   return (
