@@ -1,24 +1,43 @@
 // backend/server.js
-const express = require('express');
-const cors = require('cors');
 require('dotenv').config();
+const app = require('./src/app');
+const logger = require('./src/utils/logger');
 
-// Initialize the Express app
-const app = express();
-
-// Middleware
-app.use(cors()); // Allows your Next.js frontend to talk to this backend
-app.use(express.json()); // Allows the server to understand JSON data
-
-// A simple test route
-app.get('/api/health', (req, res) => {
-    res.json({ message: "The backend is alive and well!" });
-});
-
-// Define the port (use 5001 so it doesn't clash with macOS AirPlay receiver on 5000)
 const PORT = process.env.PORT || 5001;
 
-// Start the server
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+// Handle Uncaught Exceptions
+process.on('uncaughtException', (err) => {
+  logger.error('[UNCAUGHT EXCEPTION] Shutting down server immediately...', { error: err.message, stack: err.stack });
+  process.exit(1);
 });
+
+// Start HTTP Server
+const server = app.listen(PORT, () => {
+  logger.info(`⚡ Aura Backend API listening on http://localhost:${PORT} [${process.env.NODE_ENV || 'development'} mode]`);
+});
+
+// Handle Unhandled Promise Rejections
+process.on('unhandledRejection', (err) => {
+  logger.error('[UNHANDLED REJECTION] Shutting down server gracefully...', { error: err.message, stack: err.stack });
+  server.close(() => {
+    process.exit(1);
+  });
+});
+
+// Graceful Shutdown Signals (SIGTERM / SIGINT)
+const gracefulShutdown = (signal) => {
+  logger.info(`Received ${signal}. Gracefully closing HTTP server...`);
+  server.close(() => {
+    logger.info('HTTP server closed. Exiting process.');
+    process.exit(0);
+  });
+
+  // Force close after 10 seconds if connections linger
+  setTimeout(() => {
+    logger.error('Could not close connections in time, forcefully shutting down');
+    process.exit(1);
+  }, 10000);
+};
+
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));

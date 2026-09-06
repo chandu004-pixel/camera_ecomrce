@@ -1,6 +1,6 @@
-# AURA | Precision Crafted Optics
+# PIXEL | Precision Crafted Optics
 
-AURA is a high-fidelity, premium e-commerce platform dedicated to high-end cameras, lenses, film, and optical equipment. The project features a cinematic, scroll-driven user interface designed to provide an immersive and luxurious shopping experience.
+PIXEL is a high-fidelity, premium e-commerce platform dedicated to high-end cameras, lenses, film, and optical equipment. The project features a cinematic, scroll-driven user interface designed to provide an immersive and luxurious shopping experience.
 
 ## Features
 - **Cinematic UI**: Smooth scroll animations, 3D mosaic transitions, and dynamic Spotlight product cards powered by Framer Motion.

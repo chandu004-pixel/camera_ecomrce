@@ -1,15 +1,21 @@
 import './globals.css';
+import type { Metadata } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
 import PageLoader from '@/components/PageLoader';
 import Navbar from '@/components/Navbar';
-import { StoreProvider } from '@/context/StoreContext';
+import { ClientProviders } from '@/components/providers/ClientProviders';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
 
-export const metadata = {
-  title: 'Aura | Premium 3D E-commerce',
-  description: 'Experience the future of shopping with our immersive 3D lifestyle platform.',
+export const metadata: Metadata = {
+  title: 'Aura | Cinematic 3D Maison E-commerce',
+  description: 'High-fidelity, interactive 3D lifestyle and e-commerce experience.',
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 5,
+  },
 };
 
 export default function RootLayout({
@@ -19,13 +25,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="font-sans antialiased">
-        <StoreProvider>
+      <body className="font-sans antialiased bg-zinc-950 text-zinc-100 selection:bg-white selection:text-black">
+        <ClientProviders>
           <PageLoader />
           <Navbar />
           {children}
-        </StoreProvider>
+        </ClientProviders>
       </body>
     </html>
   );
 }
+

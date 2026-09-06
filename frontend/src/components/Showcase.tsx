@@ -6,6 +6,8 @@ import ProductBook from './ProductBook';
 export interface Product {
   id: number | string;
   title: string;
+  image?: string;
+  price?: string;
 }
 
 interface ShowcaseProps {
